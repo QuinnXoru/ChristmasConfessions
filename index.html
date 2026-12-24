@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Confessions 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b1f1a;
+      --bg-pine: #133229;
+      --card: rgba(18, 44, 36, 0.84);
+      --card-border: rgba(235, 204, 134, 0.22);
+      --gold: #ebcc86;
+      --gold-soft: rgba(235, 204, 134, 0.16);
+      --cranberry: #a8323e;
+      --cranberry-hover: #be3a47;
+      --text: #f7f3e8;
+      --muted: #b7c4bd;
+      --live: #34d399;
+      --danger: #e05a67;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(235, 204, 134, 0.12), transparent 36%),
+        radial-gradient(circle at 82% 85%, rgba(168, 50, 62, 0.18), transparent 40%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-pine) 100%);
+      overflow-x: hidden;
+      padding: 20px 16px 48px;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--gold); }
+    .btn-primary {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 20px;
+      font-size: 0.95rem;
+      border: none;
+      background: linear-gradient(135deg, var(--cranberry), #8c2630);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(168, 50, 62, 0.35);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--cranberry-hover), var(--cranberry)); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-gold { background: var(--gold-soft); border-color: rgba(235, 204, 134, 0.45); color: var(--gold); }
+    .btn-danger { color: #ffb3ba; border-color: rgba(224, 90, 103, 0.35); }
+    .btn-danger:hover { background: rgba(224, 90, 103, 0.18); border-color: var(--danger); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto; }
+
+    .label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: rgba(6, 18, 15, 0.55);
+      border: 1px solid rgba(235, 204, 134, 0.2);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+    textarea:focus, input[type="text"]:focus { border-color: var(--gold); }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .success-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .success-box p { color: var(--muted); margin-bottom: 20px; }
+
+    /* Owner Inbox */
+    .inbox-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .inbox-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .inbox-title-wrap h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--live);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .live-badge.offline {
+      background: rgba(224, 90, 103, 0.14);
+      color: #ffb3ba;
+      border-color: rgba(224, 90, 103, 0.35);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: pulse 1.6s infinite;
+    }
+    .live-badge.offline .live-dot { background: var(--danger); animation: none; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    @keyframes goldGlow {
+      0% { box-shadow: 0 0 0 0 rgba(235, 204, 134, 0.65); border-color: var(--gold); }
+      100% { box-shadow: 0 0 0 14px rgba(235, 204, 134, 0); border-color: var(--card-border); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .search-input { flex: 1; min-width: 180px; }
+
+    .feed { display: flex; flex-direction: column; gap: 12px; }
+    .msg-card {
+      background: rgba(6, 18, 15, 0.55);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: border-color 0.2s ease;
+    }
+    .msg-card.unread { border-left: 3px solid var(--gold); }
+    .msg-card.new-arrival { animation: goldGlow 1.8s ease-out; }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .msg-meta { font-size: 0.78rem; color: var(--muted); }
+    .msg-body { font-size: 0.96rem; line-height: 1.55; white-space: pre-wrap; margin-bottom: 12px; }
+    .msg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .msg-actions .btn { padding: 5px 10px; font-size: 0.78rem; }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      background: #173c31;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">Christmas Confessions</div>
+      <div style="display:flex; gap:8px;">
+        <button id="shareBtn" class="btn">Share Link</button>
+        <button id="toggleInboxBtn" class="btn btn-gold">Owner Inbox</button>
+      </div>
+    </div>
+
+    <!-- PUBLIC VIEW -->
+    <section id="publicView" class="card">
+      <div id="formWrap">
+        <div class="hero">
+          <h1>Send an Anonymous Christmas Note</h1>
+          <p>Drop a confession, appreciation, holiday wish, or random thought. No account needed.</p>
+        </div>
+
+        <label class="label">Category</label>
+        <div class="categories" id="categoryGroup">
+          <button type="button" class="pill active" data-cat="Confession">Confession</button>
+          <button type="button" class="pill" data-cat="Appreciation">Appreciation</button>
+          <button type="button" class="pill" data-cat="Holiday Wish">Holiday Wish</button>
+          <button type="button" class="pill" data-cat="Random">Random</button>
+        </div>
+
+        <label class="label" for="aliasInput">Optional Codename / Alias</label>
+        <input id="aliasInput" type="text" maxlength="40" placeholder="Leave blank to stay completely anonymous" style="margin-bottom:16px;" />
+
+        <label class="label" for="messageInput">Your Message</label>
+        <textarea id="messageInput" maxlength="1000" placeholder="Write your confession here..."></textarea>
+        <div class="meta-row">
+          <span>Saved securely in real time</span>
+          <span id="charCount">0 / 1000</span>
+        </div>
+
+        <button id="submitBtn" class="btn btn-primary">Send Anonymously</button>
+      </div>
+
+      <div id="successWrap" class="success-box hidden">
+        <h2>Sent Safely</h2>
+        <p>Your anonymous message has been delivered to the inbox.</p>
+        <button id="sendAnotherBtn" class="btn btn-gold">Send Another Note</button>
+      </div>
+    </section>
+
+    <!-- OWNER INBOX VIEW -->
+    <section id="inboxView" class="card hidden">
+      <div id="authGate" class="empty">
+        <h2 style="font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:1.8rem; margin-bottom:8px;">Private Owner Inbox</h2>
+        <p style="margin-bottom:18px;">Sign in with your Google account to read live confessions.</p>
+        <button id="loginBtn" class="btn btn-gold">Sign in with Google</button>
+      </div>
+
+      <div id="inboxContent" class="hidden">
+        <div class="inbox-header">
+          <div class="inbox-title-wrap">
+            <h2>Live Inbox</h2>
+            <span id="liveBadge" class="live-badge"><span class="live-dot"></span>Live</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="chimeBtn" class="btn">Chime: Off</button>
+            <button id="logoutBtn" class="btn">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="unread">Unread</button>
+          <button class="pill" data-filter="starred">Starred</button>
+          <input id="searchInput" type="text" class="search-input" placeholder="Search confessions..." />
+        </div>
+
+        <div id="feed" class="feed"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      serverTimestamp, doc, updateDoc, deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyCjdpjoRLbo_7mmR4LoY2DskxWBfWd1ZEI",
+  authDomain: "christmas-confessions.firebaseapp.com",
+  projectId: "christmas-confessions",
+  storageBucket: "christmas-confessions.firebasestorage.app",
+  messagingSenderId: "299562905945",
+  appId: "1:299562905945:web:c09f6d3c528dd832029c48",
+  measurementId: "G-8PNPRZY3QY"
+};
+
+    // 2) REPLACE WITH YOUR GOOGLE EMAIL
+    const OWNER_EMAIL = "your.email@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const confessionsRef = collection(db, "confessions");
+
+    // UI references
+    const publicView = document.getElementById("publicView");
+    const inboxView = document.getElementById("inboxView");
+    const toggleInboxBtn = document.getElementById("toggleInboxBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const formWrap = document.getElementById("formWrap");
+    const successWrap = document.getElementById("successWrap");
+    const sendAnotherBtn = document.getElementById("sendAnotherBtn");
+    const aliasInput = document.getElementById("aliasInput");
+    const messageInput = document.getElementById("messageInput");
+    const charCount = document.getElementById("charCount");
+    const submitBtn = document.getElementById("submitBtn");
+    const authGate = document.getElementById("authGate");
+    const inboxContent = document.getElementById("inboxContent");
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const chimeBtn = document.getElementById("chimeBtn");
+    const liveBadge = document.getElementById("liveBadge");
+    const searchInput = document.getElementById("searchInput");
+    const feed = document.getElementById("feed");
+    const toast = document.getElementById("toast");
+
+    let selectedCat = "Confession";
+    let currentFilter = "all";
+    let chimeEnabled = false;
+    let unsubInbox = null;
+    let allMessages = [];
+    let isFirstLoad = true;
+    let newestIds = new Set();
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function playChime() {
+      if (!chimeEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.65);
+        });
+      } catch (_) {}
+    }
+
+    // Category selection
+    document.querySelectorAll("#categoryGroup .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryGroup .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCat = btn.dataset.cat;
+      });
+    });
+
+    messageInput.addEventListener("input", () => {
+      charCount.textContent = `${messageInput.value.length} / 1000`;
+    });
+
+    // Public submit
+    submitBtn.addEventListener("click", async () => {
+      const text = messageInput.value.trim();
+      if (!text) return showToast("Please write a message first.");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      try {
+        await addDoc(confessionsRef, {
+          message: text,
+          category: selectedCat,
+          alias: aliasInput.value.trim() || "Anonymous",
+          read: false,
+          starred: false,
+          createdAt: serverTimestamp()
+        });
+        messageInput.value = "";
+        aliasInput.value = "";
+        charCount.textContent = "0 / 1000";
+        formWrap.classList.add("hidden");
+        successWrap.classList.remove("hidden");
+      } catch (err) {
+        showToast("Could not send. Check Firebase config & rules.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Anonymously";
+      }
+    });
+
+    sendAnotherBtn.addEventListener("click", () => {
+      successWrap.classList.add("hidden");
+      formWrap.classList.remove("hidden");
+    });
+
+    // Share link
+    shareBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Link copied!");
+      } catch (_) {
+        showToast("Copy the URL from your browser bar.");
+      }
+    });
+
+    // Toggle view
+    toggleInboxBtn.addEventListener("click", () => {
+      const showingInbox = !inboxView.classList.contains("hidden");
+      inboxView.classList.toggle("hidden", showingInbox);
+      publicView.classList.toggle("hidden", !showingInbox);
+      toggleInboxBtn.textContent = showingInbox ? "Owner Inbox" : "Send Form";
+    });
+
+    chimeBtn.addEventListener("click", () => {
+      chimeEnabled = !chimeEnabled;
+      chimeBtn.textContent = chimeEnabled ? "Chime: On" : "Chime: Off";
+      if (chimeEnabled) playChime();
+    });
+
+    // Filter tabs
+    document.querySelectorAll(".toolbar .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toolbar .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderFeed();
+      });
+    });
+
+    searchInput.addEventListener("input", renderFeed);
+
+    // Auth
+    loginBtn.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        showToast("Sign-in cancelled or failed.");
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, user => {
+      if (unsubInbox) { unsubInbox(); unsubInbox = null; }
+      if (user && user.email === OWNER_EMAIL) {
+        authGate.classList.add("hidden");
+        inboxContent.classList.remove("hidden");
+        startLiveFeed();
+      } else {
+        if (user) {
+          showToast("Access restricted to owner email.");
+          signOut(auth);
+        }
+        authGate.classList.remove("hidden");
+        inboxContent.classList.add("hidden");
+      }
+    });
+
+    function startLiveFeed() {
+      isFirstLoad = true;
+      const q = query(confessionsRef, orderBy("createdAt", "desc"));
+      unsubInbox = onSnapshot(q, (snapshot) => {
+        liveBadge.classList.remove("offline");
+        liveBadge.innerHTML = '<span class="live-dot"></span>Live';
+
+        if (!isFirstLoad) {
+          snapshot.docChanges().forEach(change => {
+            if (change.type === "added") {
+              newestIds.add(change.doc.id);
+              showToast("New confession received!");
+              playChime();
+              setTimeout(() => newestIds.delete(change.doc.id), 2500);
+            }
+          });
+        }
+        allMessages = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        isFirstLoad = false;
+        renderFeed();
+      }, () => {
+        liveBadge.classList.add("offline");
+        liveBadge.innerHTML = '<span class="live-dot"></span>Offline';
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function renderFeed() {
+      const term = searchInput.value.trim().toLowerCase();
+      const filtered = allMessages.filter(m => {
+        if (currentFilter === "unread" && m.read) return false;
+        if (currentFilter === "starred" && !m.starred) return false;
+        if (term && !`${m.message} ${m.alias} ${m.category}`.toLowerCase().includes(term)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = '<div class="empty">No confessions match this view yet.</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map(m => {
+        const dateStr = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString() : "Just now";
+        const classes = ["msg-card"];
+        if (!m.read) classes.push("unread");
+        if (newestIds.has(m.id)) classes.push("new-arrival");
+        return `
+          <div class="${classes.join(" ")}">
+            <div class="msg-top">
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="tag">${escapeHtml(m.category || "Confession")}</span>
+                <span class="msg-meta">${escapeHtml(m.alias || "Anonymous")}</span>
+              </div>
+              <span class="msg-meta">${dateStr}</span>
+            </div>
+            <div class="msg-body">${escapeHtml(m.message || "")}</div>
+            <div class="msg-actions">
+              <button class="btn" data-action="read" data-id="${m.id}" data-val="${m.read ? "1" : "0"}">${m.read ? "Mark Unread" : "Mark Read"}</button>
+              <button class="btn ${m.starred ? "btn-gold" : ""}" data-action="star" data-id="${m.id}" data-val="${m.starred ? "1" : "0"}">${m.starred ? "Starred" : "Star"}</button>
+              <button class="btn btn-danger" data-action="delete" data-id="${m.id}">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      feed.querySelectorAll("button[data-action]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const { action, id, val } = btn.dataset;
+          const ref = doc(db, "confessions", id);
+          if (action === "read") await updateDoc(ref, { read: val !== "1" });
+          if (action === "star") await updateDoc(ref, { starred: val !== "1" });
+          if (action === "delete" && confirm("Delete this confession?")) await deleteDoc(ref);
+        });
+      });
+    }
+
+    // Falling snow animation
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        s: Math.random() * 0.8 + 0.35,
+        d: Math.random() * 0.5 - 0.25
+      }));
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 250, 240, 0.55)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.s;
+        f.x += f.d;
+        if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+      }
+      ctx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    drawSnow();
+  </script>
+</body>
+</html>
