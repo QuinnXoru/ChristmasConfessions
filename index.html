@@ -358,9 +358,15 @@
           <input id="aliasInput" type="text" maxlength="40" placeholder="Enter your nickname..." />
         </div>
 
-        <div style="margin-bottom:16px;">
-          <label class="label" for="recipientInput">To: (Optional)</label>
-          <input id="recipientInput" type="text" maxlength="60" placeholder="Who is this for? (e.g., name, initials, or leave blank)" />
+        <label class="label">Send To</label>
+        <div class="categories" id="recipientGroup">
+          <button type="button" class="pill active" data-rmode="anyone">Everyone / Anyone</button>
+          <button type="button" class="pill" data-rmode="specific">Specific Person</button>
+        </div>
+
+        <div id="recipientWrap" class="hidden" style="margin-bottom:16px;">
+          <label class="label" for="recipientInput">To:</label>
+          <input id="recipientInput" type="text" maxlength="60" placeholder="Who is this for? (e.g., name or initials)" />
         </div>
 
         <label class="label" for="messageInput">Your Message</label>
@@ -452,6 +458,7 @@
     const sendAnotherBtn = document.getElementById("sendAnotherBtn");
     const nicknameWrap = document.getElementById("nicknameWrap");
     const aliasInput = document.getElementById("aliasInput");
+    const recipientWrap = document.getElementById("recipientWrap");
     const recipientInput = document.getElementById("recipientInput");
     const messageInput = document.getElementById("messageInput");
     const charCount = document.getElementById("charCount");
@@ -468,6 +475,7 @@
 
     let selectedCat = "Confession";
     let senderMode = "anonymous";
+    let recipientMode = "anyone";
     let currentFilter = "all";
     let chimeEnabled = false;
     let unsubInbox = null;
@@ -527,6 +535,21 @@
       });
     });
 
+    // Recipient selection (Everyone / Anyone vs Specific Person)
+    document.querySelectorAll("#recipientGroup .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#recipientGroup .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        recipientMode = btn.dataset.rmode;
+        if (recipientMode === "specific") {
+          recipientWrap.classList.remove("hidden");
+        } else {
+          recipientWrap.classList.add("hidden");
+          recipientInput.value = "";
+        }
+      });
+    });
+
     messageInput.addEventListener("input", () => {
       charCount.textContent = `${messageInput.value.length} / 1000`;
     });
@@ -538,8 +561,11 @@
       if (senderMode === "nickname" && !aliasInput.value.trim()) {
         return showToast("Please enter a nickname or switch to Anonymous.");
       }
+      if (recipientMode === "specific" && !recipientInput.value.trim()) {
+        return showToast("Please enter who this is for or switch to Everyone / Anyone.");
+      }
       const senderAlias = senderMode === "nickname" ? aliasInput.value.trim() : "Anonymous";
-      const recipient = recipientInput.value.trim();
+      const recipient = recipientMode === "specific" ? recipientInput.value.trim() : "";
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
       try {
@@ -547,7 +573,7 @@
           message: text,
           category: selectedCat,
           alias: senderAlias,
-          recipient: recipient || "",
+          recipient: recipient,
           read: false,
           starred: false,
           createdAt: serverTimestamp()
