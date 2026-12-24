@@ -347,8 +347,21 @@
           <button type="button" class="pill" data-cat="Random">Random</button>
         </div>
 
-        <label class="label" for="aliasInput">Optional Codename / Alias</label>
-        <input id="aliasInput" type="text" maxlength="40" placeholder="Leave blank to stay completely anonymous" style="margin-bottom:16px;" />
+        <label class="label">Send As</label>
+        <div class="categories" id="identityGroup">
+          <button type="button" class="pill active" data-mode="anonymous">Anonymous</button>
+          <button type="button" class="pill" data-mode="nickname">Use a Nickname</button>
+        </div>
+
+        <div id="nicknameWrap" class="hidden" style="margin-bottom:16px;">
+          <label class="label" for="aliasInput">Your Nickname</label>
+          <input id="aliasInput" type="text" maxlength="40" placeholder="Enter your nickname..." />
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label class="label" for="recipientInput">To: (Optional)</label>
+          <input id="recipientInput" type="text" maxlength="60" placeholder="Who is this for? (e.g., name, initials, or leave blank)" />
+        </div>
 
         <label class="label" for="messageInput">Your Message</label>
         <textarea id="messageInput" maxlength="1000" placeholder="Write your confession here..."></textarea>
@@ -362,7 +375,7 @@
 
       <div id="successWrap" class="success-box hidden">
         <h2>Sent Safely</h2>
-        <p>Your anonymous message has been delivered to the inbox.</p>
+        <p id="successText">Your anonymous message has been delivered to the inbox.</p>
         <button id="sendAnotherBtn" class="btn btn-gold">Send Another Note</button>
       </div>
     </section>
@@ -435,8 +448,11 @@
     const shareBtn = document.getElementById("shareBtn");
     const formWrap = document.getElementById("formWrap");
     const successWrap = document.getElementById("successWrap");
+    const successText = document.getElementById("successText");
     const sendAnotherBtn = document.getElementById("sendAnotherBtn");
+    const nicknameWrap = document.getElementById("nicknameWrap");
     const aliasInput = document.getElementById("aliasInput");
+    const recipientInput = document.getElementById("recipientInput");
     const messageInput = document.getElementById("messageInput");
     const charCount = document.getElementById("charCount");
     const submitBtn = document.getElementById("submitBtn");
@@ -451,6 +467,7 @@
     const toast = document.getElementById("toast");
 
     let selectedCat = "Confession";
+    let senderMode = "anonymous";
     let currentFilter = "all";
     let chimeEnabled = false;
     let unsubInbox = null;
@@ -493,6 +510,23 @@
       });
     });
 
+    // Identity selection (Anonymous vs Nickname)
+    document.querySelectorAll("#identityGroup .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#identityGroup .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        senderMode = btn.dataset.mode;
+        if (senderMode === "nickname") {
+          nicknameWrap.classList.remove("hidden");
+          submitBtn.textContent = "Send with Nickname";
+        } else {
+          nicknameWrap.classList.add("hidden");
+          aliasInput.value = "";
+          submitBtn.textContent = "Send Anonymously";
+        }
+      });
+    });
+
     messageInput.addEventListener("input", () => {
       charCount.textContent = `${messageInput.value.length} / 1000`;
     });
@@ -501,27 +535,37 @@
     submitBtn.addEventListener("click", async () => {
       const text = messageInput.value.trim();
       if (!text) return showToast("Please write a message first.");
+      if (senderMode === "nickname" && !aliasInput.value.trim()) {
+        return showToast("Please enter a nickname or switch to Anonymous.");
+      }
+      const senderAlias = senderMode === "nickname" ? aliasInput.value.trim() : "Anonymous";
+      const recipient = recipientInput.value.trim();
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
       try {
         await addDoc(confessionsRef, {
           message: text,
           category: selectedCat,
-          alias: aliasInput.value.trim() || "Anonymous",
+          alias: senderAlias,
+          recipient: recipient || "",
           read: false,
           starred: false,
           createdAt: serverTimestamp()
         });
         messageInput.value = "";
         aliasInput.value = "";
+        recipientInput.value = "";
         charCount.textContent = "0 / 1000";
+        successText.textContent = senderMode === "nickname"
+          ? `Your message as "${senderAlias}" has been delivered to the inbox.`
+          : "Your anonymous message has been delivered to the inbox.";
         formWrap.classList.add("hidden");
         successWrap.classList.remove("hidden");
       } catch (err) {
         showToast("Could not send. Check Firebase config & rules.");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send Anonymously";
+        submitBtn.textContent = senderMode === "nickname" ? "Send with Nickname" : "Send Anonymously";
       }
     });
 
@@ -630,7 +674,7 @@
       const filtered = allMessages.filter(m => {
         if (currentFilter === "unread" && m.read) return false;
         if (currentFilter === "starred" && !m.starred) return false;
-        if (term && !`${m.message} ${m.alias} ${m.category}`.toLowerCase().includes(term)) return false;
+        if (term && !`${m.message} ${m.alias} ${m.recipient || ""} ${m.category}`.toLowerCase().includes(term)) return false;
         return true;
       });
 
@@ -644,12 +688,14 @@
         const classes = ["msg-card"];
         if (!m.read) classes.push("unread");
         if (newestIds.has(m.id)) classes.push("new-arrival");
+        const recipientHtml = m.recipient ? `<span class="msg-meta">To: ${escapeHtml(m.recipient)}</span>` : "";
         return `
           <div class="${classes.join(" ")}">
             <div class="msg-top">
-              <div style="display:flex; gap:8px; align-items:center;">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <span class="tag">${escapeHtml(m.category || "Confession")}</span>
                 <span class="msg-meta">${escapeHtml(m.alias || "Anonymous")}</span>
+                ${recipientHtml}
               </div>
               <span class="msg-meta">${dateStr}</span>
             </div>
