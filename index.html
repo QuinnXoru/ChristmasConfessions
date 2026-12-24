@@ -585,7 +585,7 @@
         startLiveFeed();
       } else {
         if (user) {
-          showToast("Access restricted to owner email.");
+          showToast(`Signed in as: "${user.email}" | Expected: "${OWNER_EMAIL}"`);
           signOut(auth);
         }
         authGate.classList.remove("hidden");
